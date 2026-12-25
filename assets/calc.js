@@ -52,11 +52,13 @@
   paint();
 })();
 
-/* شريط واتساب اللي تحت: يظهر بعد ما الزرار اللي في أول الصفحة يغيب */
+/* شريط واتساب اللي تحت: يظهر بعد ما زرار أول الصفحة يغيب،
+   ويستخبى وهو حاسبة العمولة على الشاشة عشان ما يغطّيش زرارها. */
 (function () {
   "use strict";
   var bar = document.querySelector(".sticky-wa");
   var heroBtn = document.querySelector(".hero .btn--wa");
+  var calc = document.getElementById("calc");
   if (!bar || !heroBtn || !("IntersectionObserver" in window)) return;
 
   bar.style.transition = "transform .18s ease, opacity .18s ease";
@@ -64,9 +66,23 @@
     bar.style.transform = on ? "none" : "translateY(120%)";
     bar.style.opacity = on ? "1" : "0";
     bar.style.pointerEvents = on ? "auto" : "none";
+    bar.setAttribute("aria-hidden", on ? "false" : "true");
   }
+
+  var heroOut = false, calcOn = false;
+  function paint() { show(heroOut && !calcOn); }
+
   show(false);
+
   new IntersectionObserver(function (entries) {
-    show(!entries[0].isIntersecting);
+    heroOut = !entries[0].isIntersecting;
+    paint();
   }, { threshold: 0.6 }).observe(heroBtn);
+
+  if (calc) {
+    new IntersectionObserver(function (entries) {
+      calcOn = entries[0].isIntersecting;
+      paint();
+    }, { threshold: 0 }).observe(calc);
+  }
 })();
