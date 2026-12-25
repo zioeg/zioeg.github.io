@@ -154,7 +154,7 @@ p { margin: 0; }
   border-top: 1px dashed var(--kw-line);
 }
 .hero__facts li {
-  display: flex; align-items: baseline; gap: 10px;
+  display: block;
   padding-block: 12px;
   border-bottom: 1px dashed var(--kw-line);
   font-size: 14.5px;
