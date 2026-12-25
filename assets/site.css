@@ -682,3 +682,9 @@ body.is-embed .device__screen {
   .sticky-wa { display: flex; }
   body.has-sticky { padding-bottom: 76px; }
 }
+
+/* nav with 7 items: keep it clear of the CTA on mid-size screens */
+@media (min-width: 900px) and (max-width: 1120px) {
+  .site-nav { gap: 12px; }
+  .site-nav a { font-size: 13.5px; }
+}
