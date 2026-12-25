@@ -162,50 +162,76 @@ p { margin: 0; }
 .hero__facts b { font-weight: 700; }
 .hero__facts span { color: var(--kw-text-muted); }
 
-/* ---------- phone mockup ---------- */
-.phone {
-  position: relative; width: 290px; max-width: 100%; margin-inline: auto;
-  border-radius: 34px;
-  background: var(--kw-plum);
-  padding: 9px;
-  box-shadow: 0 30px 60px -30px rgba(32,18,31,.55), 0 2px 0 rgba(255,255,255,.25) inset;
+/* ---------- iPhone frame (العرض الحقيقي جواه) ---------- */
+.hero__device { display: grid; justify-items: center; gap: 12px; }
+
+.device {
+  position: relative;
+  width: min(330px, 100%);
+  padding: 10px;
+  border-radius: 46px;
+  background: #16101A;
+  box-shadow: 0 34px 70px -34px rgba(32,18,31,.6), 0 0 0 1px rgba(255,255,255,.13) inset;
 }
-.phone__screen {
-  border-radius: 27px; overflow: hidden; background: var(--kw-paper);
-  height: 566px; display: flex; flex-direction: column;
+.device__notch {
+  position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+  width: 92px; height: 21px; border-radius: 999px; background: #16101A; z-index: 4;
 }
-.phone__bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 4px; font-size: 11px; color: var(--kw-muted); }
-.phone__shop { padding: 8px 16px 12px; border-bottom: 1px solid var(--kw-line); }
-.phone__shop h4 { font-family: var(--kw-font-body); font-size: 15px; font-weight: 700; margin: 0; }
-.phone__shop p { font-size: 11.5px; color: var(--kw-text-muted); margin-top: 2px; }
-.phone__chips { display: flex; gap: 6px; padding: 10px 12px; overflow: hidden; }
-.phone__chip {
-  font-size: 11px; padding: 5px 10px; border-radius: 999px;
-  border: 1px solid var(--kw-line); color: var(--kw-text-muted); white-space: nowrap;
+.device__screen {
+  position: relative; overflow: hidden;
+  height: 588px; border-radius: 36px;
+  background: var(--kw-paper);
 }
-.phone__chip--on { background: var(--kw-plum); color: var(--kw-cream); border-color: var(--kw-plum); }
-.phone__list { padding: 0 12px 12px; display: grid; gap: 8px; overflow: hidden; }
-.phone__item {
-  display: grid; grid-template-columns: 1fr 56px; gap: 8px; align-items: center;
-  background: var(--kw-surface); border: 1px solid var(--kw-line);
-  border-radius: 12px; padding: 9px 10px;
-}
-.phone__item b { font-size: 12.5px; font-weight: 700; display: block; line-height: 1.4; }
-.phone__item i { display: block; font-style: normal; font-size: 11px; color: var(--kw-text-muted); line-height: 1.4; }
-.phone__item u { display: block; text-decoration: none; font-size: 12px; font-weight: 700; color: var(--kw-wine); margin-top: 2px; }
-.phone__item img { width: 56px; height: 56px; object-fit: cover; border-radius: 9px; display: block; }
-.phone__cart {
-  margin-top: auto; display: flex; align-items: center; justify-content: space-between;
-  background: var(--kw-plum); color: var(--kw-cream);
-  padding: 12px 16px; font-size: 12.5px; font-weight: 700;
-}
-.phone__cart span { opacity: .8; font-weight: 400; font-size: 11.5px; }
+.device__screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.device__cap { font-size: 13px; color: var(--kw-text-muted); text-align: center; }
+.device__cap a { color: var(--kw-wine); font-weight: 700; }
 
 @media (min-width: 880px) {
   .hero { padding-block: 56px 72px; }
   .hero__in { grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; }
   .hero__facts { grid-template-columns: 1fr; }
+  .hero__device { align-self: start; }
 }
+
+@media (max-width: 420px) {
+  .device { padding: 8px; border-radius: 40px; }
+  .device__screen { height: 540px; border-radius: 32px; }
+  .device__notch { width: 78px; height: 18px; top: 13px; }
+}
+
+/* صفحة العرض نفسها: الموبايل هو الصفحة */
+.device--live { width: min(392px, 100%); margin-inline: auto; }
+.device--live .device__screen {
+  height: min(760px, calc(100dvh - 150px));
+  overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);           /* يخلي البانل وشريط السلة جوه الموبايل */
+  overscroll-behavior: contain;
+}
+.device--live .shop-controls { top: 0; }
+.device--live .panel__sheet { max-width: 100%; max-height: 88%; border-radius: 18px 18px 0 0; }
+
+/* الوضع اللي بيتفتح جوه إطار في الصفحة الرئيسية */
+body.is-embed { padding: 0; background: var(--kw-paper); }
+body.is-embed .demo-top, body.is-embed .demo-foot { display: none; }
+body.is-embed .device { width: 100%; padding: 0; border-radius: 0; box-shadow: none; background: transparent; }
+body.is-embed .device__notch { display: none; }
+body.is-embed .device__screen {
+  height: 100vh; border-radius: 0; transform: none; overflow-y: auto;
+}
+
+/* ---------- strip الدفع والشغل ---------- */
+.pay-strip {
+  margin-top: 18px;
+  display: grid; gap: 8px;
+  padding: 16px 18px;
+  border: 1px dashed var(--kw-line); border-radius: 12px;
+  background: color-mix(in srgb, var(--kw-paper) 60%, transparent);
+  font-size: 14.5px; color: var(--kw-text-muted);
+}
+.pay-strip b { color: var(--kw-text); font-weight: 700; margin-inline-end: 4px; }
+@media (min-width: 700px) { .pay-strip { grid-template-columns: 1fr 1fr; gap: 8px 24px; } }
 
 /* ---------- cards grid ---------- */
 .grid { display: grid; gap: 14px; }
@@ -386,12 +412,6 @@ p { margin: 0; }
 @media (min-width: 760px) {
   .site-foot__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 }
-.site-foot__bottom .foot-links {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border: 1px solid rgba(244,234,218,.28); border-radius: 999px;
-  color: var(--kw-cream); font-size: 13px; font-weight: 700; text-decoration: none;
-}
-.site-foot__bottom .foot-links:hover { border-color: var(--kw-cream); background: rgba(244,234,218,.08); text-decoration: none; }
 
 /* ---------- inner pages (policies, tools) ---------- */
 .page-head { padding-block: 40px 8px; }
@@ -430,7 +450,7 @@ p { margin: 0; }
 }
 
 /* ---------- ticket (بطاقة طلب في الباند الداكن) ---------- */
-.ticket {
+.ticket { max-width: 100%;
   background: var(--kw-paper); color: var(--kw-plum);
   border-radius: 14px; overflow: hidden;
   box-shadow: 0 18px 40px -24px rgba(0,0,0,.6);

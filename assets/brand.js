@@ -8,7 +8,7 @@
 window.KAWALIS = {
   name: "كواليس",
   name_en: "KAWALIS",
-  tagline: "منيو وطلبات للمطاعم",
+  tagline: "قايمة وطلبات للمطاعم",
   whatsapp: "201016605274",          // بصيغة دولية، من غير + ومن غير صفر
   email: "ziad.zio.dev@gmail.com",
   area: "الجيزة، مصر",

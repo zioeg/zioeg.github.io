@@ -52,7 +52,7 @@
         '<button class="promo__x" type="button" aria-label="إغلاق">✕</button>' +
         '<div class="promo__badge">عرض رأس السنة</div>' +
         '<h2 id="promoTitle">خصم <span class="promo__num">' + P.discount + '%</span><br>بمناسبة رأس السنة</h2>' +
-        '<p>على نظام الطلبات — منيو، طلبات، وشاشة محل.' +
+        '<p>على نظام الطلبات: قايمة، طلبات، وشاشة طلبات.' +
           (endLabel() ? ' العرض ساري لحد <b>' + endLabel() + "</b>." : "") +
         "</p>" +
         '<a class="btn btn--wa btn--block" href="https://wa.me/' + B.whatsapp + "?text=" + encodeURIComponent(waText()) + '" target="_blank" rel="noopener">' +

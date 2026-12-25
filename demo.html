@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>منيو تجريبي — كواليس</title>
-<meta name="description" content="منيو تجريبي شغال بنظام كواليس: اطلب، شوف السلة ومناطق التوصيل، وبعدها شوف الطلب على شاشة المحل.">
+<title>العرض — كواليس</title>
+<meta name="description" content="العرض: اطلب من قايمة حارة برجر، شوف السلة ومناطق التوصيل، وبعدها شوف الطلب نازل عندك في صفحة الطلبات.">
 <meta name="theme-color" content="#20121F">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/brand/png/favicon.ico" sizes="any">
@@ -15,9 +15,9 @@
 
 <meta property="og:site_name" content="كواليس">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://zioeg.github.io/">
-<meta property="og:title" content="منيو تجريبي — كواليس">
-<meta property="og:description" content="منيو تجريبي شغال بنظام كواليس: اطلب، شوف السلة ومناطق التوصيل، وبعدها شوف الطلب على شاشة المحل.">
+<meta property="og:url" content="https://zioeg.github.io/demo.html">
+<meta property="og:title" content="العرض — كواليس">
+<meta property="og:description" content="اطلب من قايمة حارة برجر، شوف السلة ومناطق التوصيل، وبعدها شوف الطلب نازل في صفحة الطلبات.">
 <meta property="og:image" content="https://zioeg.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,43 +31,57 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span data-brand>كواليس</span>
   </a>
-  <span class="badge">نسخة تجريبية</span>
+  <span class="badge">العرض</span>
+  <a class="btn btn--wa btn--sm" data-wa href="#" style="margin-inline-start:8px">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-1L3 20l1.1-5.1a8.4 8.4 0 0 1-1.1-4A8.4 8.4 0 0 1 11.5 2 8.4 8.4 0 0 1 21 11.5Z" stroke-linejoin="round"/></svg>
+    تواصل معنا
+  </a>
 </div>
 
-<div class="shop-wrap">
-  <header class="shop-cover">
-    <img id="coverImg" src="assets/food/cover.jpg" alt="" width="720" height="190">
-    <div class="shop-cover__txt">
-      <h1 id="shopName">حارة برجر</h1>
-      <p id="shopTag"></p>
-      <div class="shop-facts" id="shopFacts"></div>
+<div class="device device--live">
+  <div class="device__notch" aria-hidden="true"></div>
+  <div class="device__screen" id="deviceScreen">
+
+    <div class="shop-wrap">
+      <header class="shop-cover">
+        <img id="coverImg" src="assets/food/cover.jpg" alt="" width="720" height="190">
+        <button class="acct" id="acctBtn" type="button" aria-label="حسابي">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.4 3.1-5.6 7-5.6s7 2.2 7 5.6" stroke-linecap="round"/></svg>
+          حسابي
+        </button>
+        <div class="shop-cover__txt">
+          <h1 id="shopName">حارة برجر</h1>
+          <p id="shopTag"></p>
+          <div class="shop-facts" id="shopFacts"></div>
+        </div>
+      </header>
+
+      <div class="shop-controls">
+        <div class="modes" id="modeBtns" role="group" aria-label="طريقة الاستلام">
+          <button type="button" data-mode="delivery" aria-pressed="true">توصيل</button>
+          <button type="button" data-mode="pickup" aria-pressed="false">استلام من المحل</button>
+        </div>
+        <nav class="cats" id="cats" aria-label="أقسام القايمة"></nav>
+      </div>
+
+      <main class="menu" id="menu"></main>
+
+      <div class="shop-end">
+        <p>«حارة برجر» محل مش حقيقي — العرض ده عشان تجرّب النظام بإيدك. اطلب اللي تحبه وشوف الطلب نازل عندك في صفحة الطلبات.</p>
+        <a class="btn btn--ghost btn--sm" href="shop.html">شوف الطلبات عندك ←</a>
+      </div>
     </div>
-  </header>
 
-  <div class="shop-controls">
-    <div class="modes" id="modeBtns" role="group" aria-label="طريقة الاستلام">
-      <button type="button" data-mode="delivery" aria-pressed="true">توصيل</button>
-      <button type="button" data-mode="pickup" aria-pressed="false">استلام من المحل</button>
-    </div>
-    <nav class="cats" id="cats" aria-label="أقسام المنيو"></nav>
-  </div>
+    <button class="cartbar" id="cartbar" type="button">
+      <span class="cartbar__count" id="cartCount">0</span>
+      <span class="cartbar__label" id="cartLabel">السلة فاضية</span>
+      <span class="cartbar__total" id="cartTotal"></span>
+    </button>
 
-  <main class="menu" id="menu"></main>
-
-  <div style="padding:0 16px 28px;max-width:720px;margin-inline:auto">
-    <p class="small" style="border-top:1px dashed var(--kw-line);padding-top:14px">
-      «حارة برجر» براند تجريبي من اختراعنا للعرض بس — مش محل حقيقي، والأسعار مش أسعار حد.
-      الصور توضيحية من Pexels. طلبك بيتحفظ في المتصفح ده لوحده.
-      <span style="display:inline-block;white-space:nowrap"><a href="shop.html" style="color:var(--kw-wine);font-weight:700">شوف شاشة المحل ←</a> · <a href="https://zioeg.github.io/links/" style="color:var(--kw-wine);font-weight:700">كل اللينكات ←</a></span>
-    </p>
   </div>
 </div>
 
-<button class="cartbar" id="cartbar" type="button" hidden>
-  <span class="cartbar__count" id="cartCount">0</span>
-  <span class="cartbar__label">السلة</span>
-  <span class="cartbar__total" id="cartTotal"></span>
-</button>
+<p class="demo-foot">صنع بواسطة <a href="index.html"><span data-brand>كواليس</span></a></p>
 
 <script src="assets/brand.js"></script>
 <script src="assets/demo-menu.js"></script>

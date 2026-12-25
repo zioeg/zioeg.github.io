@@ -1,9 +1,12 @@
 /* ==========================================================================
-   كواليس — منطق صفحة المنيو (الديمو)
+   كواليس — منطق صفحة العرض (الديمو)
    كل حاجة بتتخزن في متصفح الزائر بس: السلة والطلبات في localStorage.
    ========================================================================== */
 (function () {
   "use strict";
+
+  // لو الصفحة مفتوحة جوه إطار في الصفحة الرئيسية
+  if (location.search.indexOf("embed") > -1) document.body.classList.add("is-embed");
 
   var S = window.DEMO_SHOP;
   if (!S) return;
@@ -63,7 +66,7 @@
   }
   function total() { return subtotal() + zoneFee(); }
 
-  /* ---------- المنيو ---------- */
+  /* ---------- القايمة ---------- */
   function renderShop() {
     var facts = [
       '<span class="on">مفتوح</span>',
@@ -121,9 +124,13 @@
     }
     $$("#menu section").forEach(function (sec) { renderShop._spy.observe(sec); });
 
-    $("#cartbar").hidden = cartCount() === 0;
-    $("#cartCount").textContent = cartCount();
-    $("#cartTotal").textContent = money(total());
+    var n = cartCount();
+    var bar = $("#cartbar");
+    bar.hidden = false;
+    bar.classList.toggle("is-empty", n === 0);
+    $("#cartCount").textContent = n;
+    $("#cartLabel").textContent = n === 0 ? "السلة فاضية" : "السلة";
+    $("#cartTotal").textContent = n === 0 ? "" : money(total());
   }
 
   /* ---------- الشيت ---------- */
@@ -138,7 +145,9 @@
       panel.innerHTML = '<div class="panel__sheet"><div class="panel__head">' +
         '<h2 id="panelTitle"></h2><button class="panel__close" type="button" aria-label="إغلاق">✕</button></div>' +
         '<div class="panel__body"></div><div class="panel__foot"></div></div>';
-      document.body.appendChild(panel);
+      // جوه إطار الموبايل لو الصفحة في وضع العرض
+      var host = document.querySelector(".device__screen") || document.body;
+      host.appendChild(panel);
       panel.addEventListener("click", function (e) {
         if (e.target === panel || e.target.classList.contains("panel__close")) closePanel();
       });
@@ -248,7 +257,12 @@
 
   /* ---------- السلة ---------- */
   function openCart() {
-    if (!state.cart.length) return;
+    if (!state.cart.length) {
+      openPanel({ title: "السلة", body:
+        '<div class="empty">السلة فاضية.<br>اختار حاجة من القايمة وزوّدها بالسلة، وبعدها كمّل الطلب من هنا.</div>' }, "");
+      state.step = "cart";
+      return;
+    }
     var body = state.cart.map(function (l, idx) {
       return '<div class="cart-line">' +
         "<div><b>" + esc(l.name) + "</b><small>" +
@@ -389,15 +403,15 @@
     openPanel({ title: "تم", body:
       '<div class="done">' +
         '<div class="done__tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-        "<h3>الطلب وصل المحل</h3>" +
-        "<p>ده اللي هيظهر على شاشة المحل دلوقتي بالظبط. الطلب محفوظ في المتصفح ده بس — مش اتبعت لأي حد.</p>" +
+        "<h3>الطلب وصل</h3>" +
+        "<p>ده اللي هيظهر عندك في صفحة الطلبات دلوقتي بالظبط. الطلب محفوظ في المتصفح ده بس — مش اتبعت لأي حد.</p>" +
         '<div class="num-badge">طلب <bdi dir="ltr">#' + order.id + "</bdi></div>" +
         '<div class="sum" style="margin-top:16px;text-align:start"><div><span>الإجمالي</span><b>' + money(order.total) + "</b></div>" +
         "<div><span>" + (order.mode === "delivery" ? "التوصيل" : "الاستلام") + "</span><b>" + esc(order.zone || "من المحل") + "</b></div></div>" +
       "</div>" }, "") ;
     $(".panel__foot", panel).innerHTML =
-      '<a class="btn btn--primary btn--block" href="shop.html">شوف الطلب على شاشة المحل</a>' +
-      '<button class="btn btn--ghost btn--block" type="button" id="backMenu" style="margin-top:8px">ارجع للمنيو</button>';
+      '<a class="btn btn--primary btn--block" href="shop.html">شوف الطلب في صفحة الطلبات</a>' +
+      '<button class="btn btn--ghost btn--block" type="button" id="backMenu" style="margin-top:8px">ارجع للقايمة</button>';
     $("#backMenu", panel).addEventListener("click", function () { closePanel(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
@@ -417,6 +431,14 @@
     });
 
     $("#cartbar").addEventListener("click", openCart);
+
+    var acct = $("#acctBtn");
+    if (acct) acct.addEventListener("click", function () {
+      openPanel({ title: "حسابي", body:
+        '<div class="empty">ده عرض، مفيش حساب حقيقي هنا.<br><br>' +
+        'في المحل الحقيقي، العميل بيدخل برقم تليفونه ويشوف: عنوانه المحفوظ، وطلباته القديمة، وطلباته اللي جاية.</div>' }, "");
+      state.step = "acct";
+    });
 
     $$("#modeBtns button").forEach(function (b) {
       b.addEventListener("click", function () {

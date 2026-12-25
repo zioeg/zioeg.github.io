@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>شاشة المحل (ديمو) — كواليس</title>
-<meta name="description" content="شاشة المحل زي ما صاحب المطعم بيشوفها: الطلبات الجديدة، تفاصيلها، وحالة كل طلب.">
+<title>الطلبات عندك — كواليس</title>
+<meta name="description" content="صفحة الطلبات: كل طلب اتعمل في العرض بيظهر هنا بالاسم والتليفون والعنوان والحالة — زي ما صاحب المحل بيشوفها.">
 <meta name="theme-color" content="#20121F">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/brand/png/favicon.ico" sizes="any">
@@ -15,9 +15,9 @@
 
 <meta property="og:site_name" content="كواليس">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://zioeg.github.io/">
-<meta property="og:title" content="شاشة المحل (ديمو) — كواليس">
-<meta property="og:description" content="شاشة المحل زي ما صاحب المطعم بيشوفها: الطلبات الجديدة، تفاصيلها، وحالة كل طلب.">
+<meta property="og:url" content="https://zioeg.github.io/shop.html">
+<meta property="og:title" content="الطلبات عندك — كواليس">
+<meta property="og:description" content="كل طلب اتعمل في العرض بيظهر هنا بالاسم والتليفون والعنوان والحالة.">
 <meta property="og:image" content="https://zioeg.github.io/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,25 +29,27 @@
 <div class="demo-top">
   <a class="back" href="demo.html">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    رجوع للمنيو
+    رجوع للعرض
   </a>
-  <span class="badge">شاشة المحل — تجريبي</span>
+  <span class="badge">الطلبات عندك</span>
+  <a class="btn btn--wa btn--sm" data-wa href="#" style="margin-inline-start:8px">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-1L3 20l1.1-5.1a8.4 8.4 0 0 1-1.1-4A8.4 8.4 0 0 1 11.5 2 8.4 8.4 0 0 1 21 11.5Z" stroke-linejoin="round"/></svg>
+    تواصل معنا
+  </a>
 </div>
 
 <div class="wrap" style="padding-block:18px 8px;max-width:900px">
   <h1 style="font-size:26px">الطلبات</h1>
-  <p class="small" id="boardSub">أي طلب تعمله من المنيو هيظهر هنا على طول.</p>
+  <p class="small" id="boardSub">أي طلب تعمله في العرض هيظهر هنا على طول.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-    <a class="btn btn--primary btn--sm" href="demo.html">اطلب من المنيو</a>
-    <button class="btn btn--ghost btn--sm" type="button" id="clearBtn">مسح طلبات التجربة</button>
+    <a class="btn btn--primary btn--sm" href="demo.html">اطلب من العرض</a>
+    <button class="btn btn--ghost btn--sm" type="button" id="clearBtn">امسح طلبات التجربة</button>
   </div>
 </div>
 
 <main class="board" id="board" aria-live="polite"></main>
 
-<div class="wrap small" style="padding-block:22px 30px;text-align:center">
-  <a href="https://zioeg.github.io/links/" style="color:var(--kw-wine);font-weight:700">كل اللينكات ←</a>
-</div>
+<p class="demo-foot">صنع بواسطة <a href="index.html"><span data-brand>كواليس</span></a></p>
 
 <script src="assets/brand.js"></script>
 <script src="assets/demo-menu.js"></script>
