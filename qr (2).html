@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد باركود QR للمنيو — كواليس</title>
+<meta name="description" content="اعمل باركود QR لأي لينك في ثانية: لينك المنيو، صفحة المحل، أو رقم واتساب. تحمّله PNG أو SVG وتطبعه.">
+<meta name="theme-color" content="#20121F">
+<link rel="canonical" href="https://zioeg.github.io/qr.html">
+<meta property="og:site_name" content="كواليس">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zioeg.github.io/qr.html">
+<meta property="og:title" content="مولّد باركود QR للمنيو — كواليس">
+<meta property="og:description" content="اعمل باركود QR لأي لينك في ثانية: لينك المنيو، صفحة المحل، أو رقم واتساب. تحمّله PNG أو SVG وتطبعه.">
+<meta property="og:image" content="https://zioeg.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/brand/png/favicon.ico" sizes="any">
+<link rel="stylesheet" href="assets/brand/tokens.css">
+<link rel="stylesheet" href="assets/brand/typography.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand-lock" href="index.html" aria-label="كواليس — الرئيسية">
+      <img src="assets/brand/svg/kawalis-logo-horizontal.svg" alt="كواليس">
+    </a>
+    <nav class="site-nav" aria-label="أقسام الموقع">
+      <a href="index.html#offer">بنتقدم إيه</a>
+      <a href="demo.html">الديمو</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="index.html#contact">تواصل</a>
+    </nav>
+    <div class="site-head__cta">
+      <a class="btn btn--wa btn--sm" data-wa href="index.html#contact">واتساب</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:60px">
+  <div class="page-head">
+    <nav class="crumbs" aria-label="مسار"><a href="index.html">الرئيسية</a> <span>/</span> <a href="tools.html">الأدوات</a> <span>/</span> <span>باركود QR</span></nav>
+    <h1>باركود QR للمنيو</h1>
+    <p>حط لينك المنيو أو صفحة المحل، وخد الباركود جاهز للطباعة. بيشتغل مع أي لينك — منيو، انستجرام، أو رقم واتساب.</p>
+  </div>
+
+  <div class="tool-grid">
+    <section class="tool-card">
+      <div class="field">
+        <label for="qrText">اللينك أو النص</label>
+        <input id="qrText" type="url" inputmode="url" dir="ltr" placeholder="https://example.com/menu" autocomplete="off">
+        <div class="hint">لينك كامل يبدأ بـ https:// — أو نص قصير زي اسم المحل.</div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="qrSize">مقاس الصورة</label>
+          <select id="qrSize">
+            <option value="600">600 بكسل</option>
+            <option value="1000" selected>1000 بكسل</option>
+            <option value="1600">1600 بكسل (للطباعة الكبيرة)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qrEc">مستوى التصحيح</label>
+          <select id="qrEc">
+            <option value="M" selected>عادي (M)</option>
+            <option value="Q">أحسن لو الباركود هيتطبع صغير (Q)</option>
+            <option value="H">أقصى تحمّل للخدش (H)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>لينكات جاهزة</label>
+        <div class="preset-row">
+          <button class="chip" type="button" data-preset="https://wa.me/201016605274">واتساب المحل</button>
+          <button class="chip" type="button" data-preset="https://zioeg.github.io/demo.html">منيو تجريبي</button>
+        </div>
+        <div class="hint">دوس على أي واحدة تتحط في الخانة وتتقدر تعدّلها.</div>
+      </div>
+
+      <p class="small" style="margin-top:18px">
+        نصيحة طباعة: خلي عرض الباركود على الورق 3 سم على الأقل، وحطّه على خلفية فاتحة.
+        الباركود هنا أسود على أبيض — أحسن حاجة للماسحات والموبايلات.
+      </p>
+    </section>
+
+    <section class="tool-card tool-card--preview">
+      <div id="qrBox" class="qr-box">
+        <p class="qr-empty">اكتب لينك فوق وهيتعمل الباركود هنا على طول.</p>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn--primary btn--sm" type="button" id="dlPng" disabled>تحميل PNG</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="dlSvg" disabled>تحميل SVG</button>
+      </div>
+      <p class="small" style="margin-top:10px" id="qrNote"></p>
+    </section>
+  </div>
+
+  <section class="prose" style="margin-top:44px">
+    <h2>ليه الباركود مهم للمحل؟</h2>
+    <p>
+      الباركود بيحوّل أي حاجة مطبوعة — فاتورة، استيكر على الترابيزة، كيس التيك أواي، باب المحل —
+      لطريق مباشر للمنيو. العميل بيصوّر الباركود ويفتح المنيو على موبايله، من غير ما تديله لينك ولا تدوّر على اسمك.
+    </p>
+    <h3>أفكار استخدام</h3>
+    <ul>
+      <li>استيكر على كل ترابيزة في الكافيه أو المطعم.</li>
+      <li>على كيس التيك أواي والفاتورة — العميل يطلب تاني من غير ما يدوّر عليك.</li>
+      <li>على باب المحل أو الفاترينة، جنب منيو مطبوع.</li>
+      <li>في صورة بروفايل انستجرام أو ستوري — باركود في الركن.</li>
+    </ul>
+    <p class="note">
+      الباركود اللي بيتعمل هنا بيتولّد في متصفحك — اللينك مش بيتبعت لأي سيرفر ولا بيتخزن عندنا.
+    </p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__grid">
+      <div>
+        <img src="assets/brand/svg/kawalis-logo-horizontal-reverse.svg" alt="كواليس">
+        <p style="margin-top:12px;font-size:14px;max-width:32ch">منيو وطلبات للمطاعم والكافيهات الصغيرة في مصر.</p>
+      </div>
+      <div><h4>الموقع</h4><ul><li><a href="index.html#offer">بنتقدم إيه</a></li><li><a href="index.html#next">اللي جاي</a></li><li><a href="demo.html">الديمو</a></li></ul></div>
+      <div><h4>الأدوات</h4><ul><li><a href="qr.html">مولّد الباركود</a></li><li><a href="cost.html">حاسبة التكلفة</a></li><li><a href="contact.html">تواصل</a></li></ul></div>
+      <div><h4>السياسات</h4><ul><li><a href="refund.html">الاسترجاع</a></li><li><a href="privacy.html">الخصوصية</a></li><li><a href="delivery.html">التوصيل</a></li></ul></div>
+    </div>
+    <div class="site-foot__bottom">
+      <span>© <span data-year>2026</span> <span data-brand>كواليس</span> — كل الحقوق محفوظة.</span>
+      <span><a data-email href="mailto:ziad.zio.dev@gmail.com">ziad.zio.dev@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/brand.js"></script>
+<script src="assets/qrcode.vendor.js"></script>
+<script src="assets/qr.js"></script>
+</body>
+</html>
