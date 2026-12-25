@@ -15,8 +15,30 @@
     try { return !!localStorage.getItem(KEY); } catch (e) { return false; }
   }
 
+  // آخر لحظة في يوم العرض — بعدها البوب أب بيقف لوحده
+  function endMoment() {
+    if (!P.ends) return null;
+    var d = new Date(P.ends + "T23:59:59");
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function expired() {
+    var end = endMoment();
+    return end ? Date.now() > end.getTime() : false;
+  }
+
+  function endLabel() {
+    var end = endMoment();
+    if (!end) return "";
+    try {
+      return new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(end);
+    } catch (e) {
+      return P.ends;
+    }
+  }
+
   function waText() {
-    return P.wa_text.replace("{seats}", P.seats).replace("{discount}", P.discount);
+    return P.wa_text.replace("{discount}", P.discount);
   }
 
   function build() {
@@ -28,12 +50,14 @@
     el.innerHTML =
       '<div class="promo__card">' +
         '<button class="promo__x" type="button" aria-label="إغلاق">✕</button>' +
-        '<div class="promo__badge">عرض البداية</div>' +
-        '<h2 id="promoTitle">خصم <span class="promo__num">' + P.discount + '%</span><br>لأول ' + P.seats + ' مطاعم</h2>' +
-        '<p>اللي بيبدأ معانا الأول بياخد الخصم على النظام. العدد محدود، وبنمشي بالترتيب.</p>' +
+        '<div class="promo__badge">عرض رأس السنة</div>' +
+        '<h2 id="promoTitle">خصم <span class="promo__num">' + P.discount + '%</span><br>بمناسبة رأس السنة</h2>' +
+        '<p>على نظام الطلبات — منيو، طلبات، وشاشة محل.' +
+          (endLabel() ? ' العرض ساري لحد <b>' + endLabel() + "</b>." : "") +
+        "</p>" +
         '<a class="btn btn--wa btn--block" href="https://wa.me/' + B.whatsapp + "?text=" + encodeURIComponent(waText()) + '" target="_blank" rel="noopener">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-1L3 20l1.1-5.1a8.4 8.4 0 0 1-1.1-4A8.4 8.4 0 0 1 11.5 2 8.4 8.4 0 0 1 21 11.5Z" stroke-linejoin="round"/></svg>' +
-          'احجز مكاني على واتساب</a>' +
+          'احجز العرض على واتساب</a>' +
         '<button class="promo__later" type="button">مش دلوقتي</button>' +
       "</div>";
     document.body.appendChild(el);
@@ -67,7 +91,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    if (dismissed()) return;
-    setTimeout(show, 900);
+    if (dismissed() || expired()) return;
+    setTimeout(function () {
+      if (!expired()) show();
+    }, 900);
   });
 })();

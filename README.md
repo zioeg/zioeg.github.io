@@ -47,15 +47,16 @@ window.KAWALIS = {
   whatsapp: "201016605274",     // دولي، من غير + ومن غير صفر
   email: "ziad.zio.dev@gmail.com",
   demo_shop: "حارة برجر",
-  promo: { enabled: true, discount: 20, seats: 10, wa_text: "..." }
+  promo: { enabled: true, discount: 20, ends: "2027-01-05", wa_text: "..." }
 };
 ```
 
 - اسم البراند بيظهر في كل صفحة من خلال العناصر اللي عليها `data-brand`.
 - كل لينكات الواتساب بتتبني من `whatsapp` (العناصر اللي عليها `data-wa`).
 - الإيميل من `email` (العناصر اللي عليها `data-email`).
-- **العرض في البوب أب**: `promo.discount` و `promo.seats` — أي رقم تاني في الصفحة بيتغير معاهم.
-  لو عايز تقفل البوب أب خالص: `promo.enabled = false`.
+- **العرض في البوب أب**: `promo.discount` (النسبة) و `promo.ends` (آخر يوم، بصيغة YYYY-MM-DD).
+  النسبة والتاريخ بيظهروا في البوب أب من القيم دي، وبعد تاريخ `ends` البوب أب بيقف لوحده —
+  مش محتاج تقفله بإيدك. لو عايز تقفله قبل التاريخ: `promo.enabled = false`.
 
 الألوان والخطوط في `assets/brand/tokens.css` و `assets/brand/typography.css`.
 اللوجو في `assets/brand/svg/`. لو غيّرت اللوجو، بدّل الملفات دي بس.
