@@ -386,6 +386,12 @@ p { margin: 0; }
 @media (min-width: 760px) {
   .site-foot__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
 }
+.site-foot__bottom .foot-links {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border: 1px solid rgba(244,234,218,.28); border-radius: 999px;
+  color: var(--kw-cream); font-size: 13px; font-weight: 700; text-decoration: none;
+}
+.site-foot__bottom .foot-links:hover { border-color: var(--kw-cream); background: rgba(244,234,218,.08); text-decoration: none; }
 
 /* ---------- inner pages (policies, tools) ---------- */
 .page-head { padding-block: 40px 8px; }
