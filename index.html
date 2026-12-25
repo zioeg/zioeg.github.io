@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/brand/typography.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="has-sticky">
 
 <a class="skip" href="#main">روح للمحتوى</a>
 
@@ -38,9 +38,9 @@
       <a href="#system">النظام</a>
       <a href="#price">السعر</a>
       <a href="#who">لمين</a>
-      <a href="#next">لسه مش جاهز</a>
       <a href="demo.html">العرض</a>
-      <a href="tools.html">أدوات</a>
+      <a href="qr.html">باركود مجانًا</a>
+      <a href="cost.html">حاسبة مجانًا</a>
     </nav>
     <div class="site-head__cta">
       <a class="btn btn--wa btn--sm" data-wa href="#contact">
@@ -65,15 +65,15 @@
           ومن غير ما تسيب شغلك.
         </p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="demo.html">
-            اضغط العرض
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn--wa" data-wa href="#contact">
+          <a class="btn btn--wa" data-wa data-wa-text="أهلًا، عايز أبعت صورة قايمة المحل." href="#contact">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-1L3 20l1.1-5.1a8.4 8.4 0 0 1-1.1-4A8.4 8.4 0 0 1 11.5 2 8.4 8.4 0 0 1 21 11.5Z" stroke-linejoin="round"/></svg>
-            تواصل معنا
+            ابعت صورة قايمتك على واتساب
           </a>
         </div>
+        <a class="hero__alt" href="demo.html">
+          أو اضغط العرض وشوفه بإيدك
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <p class="hero__note"><span class="dot" aria-hidden="true"></span> العرض شغال دلوقتي. من غير تسجيل ومن غير بيانات.</p>
 
         <ul class="hero__facts">
@@ -96,6 +96,50 @@
     </div>
   </section>
 
+
+  <!-- ============ حاسبة العمولة ============ -->
+  <section class="section" id="calc">
+    <div class="wrap">
+      <div class="calc">
+        <div class="calc__copy">
+          <p class="eyebrow">احسب بنفسك</p>
+          <h2>كام بيسيب عندك تطبيق التوصيل في الشهر؟</h2>
+          <p>
+            حط أرقامك إنت — عدد الطلبات، متوسط الفاتورة، والنسبة اللي بتدفعها.
+            الحساب بيطلع من الأرقام اللي كتبتها، مش من عندنا.
+          </p>
+        </div>
+
+        <div class="calc__box">
+          <div class="calc__fields">
+            <div class="calc__field">
+              <label for="cOrders">عدد الطلبات في الشهر</label>
+              <input id="cOrders" type="number" inputmode="numeric" min="0" step="10" value="300">
+            </div>
+            <div class="calc__field">
+              <label for="cAvg">متوسط الفاتورة (ج.م)</label>
+              <input id="cAvg" type="number" inputmode="decimal" min="0" step="5" value="150">
+            </div>
+            <div class="calc__field calc__field--pct">
+              <label for="cPct">نسبة العمولة في المية</label>
+              <input id="cPct" type="number" inputmode="decimal" min="0" max="60" step="1" value="20">
+              <span class="hint">النسبة بتتغيّر — حط النسبة اللي بيدفعها محلك فعلًا.</span>
+            </div>
+          </div>
+
+          <div class="calc__out" aria-live="polite">
+            <div class="calc__row"><span>بتدفع في الشهر</span><b id="cMonth">—</b></div>
+            <div class="calc__row calc__row--big"><span>وفي السنة</span><b id="cYear">—</b></div>
+            <p class="small" id="cNote">الحسبة على الأرقام اللي فوق.</p>
+            <a class="btn btn--wa btn--block" data-wa data-wa-text="حسبت اللي بدفعه لتطبيقات التوصيل وعايز أعرف إنتو بتاخدوا كام." href="#contact" style="margin-top:12px">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-1L3 20l1.1-5.1a8.4 8.4 0 0 1-1.1-4A8.4 8.4 0 0 1 11.5 2 8.4 8.4 0 0 1 21 11.5Z" stroke-linejoin="round"/></svg>
+              قوللنا إنتو بتاخدوا كام
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <hr class="rule">
 
   <!-- ============ النظام بيعمل إيه ============ -->
@@ -262,45 +306,6 @@
     </div>
   </section>
 
-  <!-- ============ لسه مش جاهز ============ -->
-  <section class="section" id="next">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">لسه مش جاهز</p>
-        <h2>حاجات بنشتغل عليها</h2>
-        <p>بنقولها زي ما هي. مفيش تواريخ كدابة.</p>
-      </div>
-
-      <div class="road">
-        <div class="road__item">
-          <b>الدفع أونلاين</b>
-          <span class="tag tag--next">مخطط</span>
-          <p>دلوقتي كاش عند الاستلام. الدفع أونلاين محتاج تعاقد مع بوابة دفع.</p>
-        </div>
-        <div class="road__item">
-          <b>طباعة الفاتورة على طابعة حرارية</b>
-          <span class="tag tag--next">مخطط</span>
-          <p>الطلب بيظهر على الشاشة، وتقدر تطبعه من المتصفح.</p>
-        </div>
-        <div class="road__item">
-          <b>تتبع المندوب</b>
-          <span class="tag tag--later">مخطط</span>
-          <p>المحل بيدير التوصيل بنفسه، والنظام بيسجل حالة الطلب بس.</p>
-        </div>
-        <div class="road__item">
-          <b>أكتر من فرع تحت حساب واحد</b>
-          <span class="tag tag--later">مخطط</span>
-          <p>كل حساب مربوط بمحل واحد دلوقتي.</p>
-        </div>
-        <div class="road__item">
-          <b>قايمة بالإنجليزي</b>
-          <span class="tag tag--later">مخطط</span>
-          <p>الموقع عربي بالكامل دلوقتي.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ العرض ============ -->
   <section class="section" id="demo">
     <div class="wrap">
@@ -345,6 +350,30 @@
           إحنا لسه في الأول. مش هنحط لك لوجوهات وأرقام مش حقيقية عشان الشكل يبقى أحلى —
           اللي تقدر تعمله دلوقتي إنك تجرّب العرض وتشوف إذا كان ينفع لمحلك.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ لسه مش جاهز ============ -->
+  <section class="section" id="next">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">لسه مش جاهز</p>
+        <h2>حاجتين بنشتغل عليهم</h2>
+        <p>بنقولها زي ما هي، وبنقول كمان بنعمل إيه بدالها دلوقتي.</p>
+      </div>
+
+      <div class="road">
+        <div class="road__item">
+          <b>الدفع أونلاين</b>
+          <span class="tag tag--next">مش موجود دلوقتي</span>
+          <p>العميل بيدفع كاش عند الاستلام، وإنت بتقبض في إيدك على طول — من غير تعاقد مع بوابة دفع ولا رسوم عليها.</p>
+        </div>
+        <div class="road__item">
+          <b>تتبع المندوب على الخريطة</b>
+          <span class="tag tag--next">مش موجود دلوقتي</span>
+          <p>الطلب بيتسجّل باسم المندوب وحالته (مع المندوب / تم التسليم)، والمحل بيدير التوصيل بنفسه زي ما هو متعوّد.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -452,7 +481,13 @@
   </div>
 </footer>
 
+<a class="sticky-wa" data-wa data-wa-text="أهلًا، عايز أبعت صورة قايمة المحل." href="#contact">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-4-1L3 20l1.1-5.1a8.4 8.4 0 0 1-1.1-4A8.4 8.4 0 0 1 11.5 2 8.4 8.4 0 0 1 21 11.5Z" stroke-linejoin="round"/></svg>
+  ابعت صورة قايمتك على واتساب
+</a>
+
 <script src="assets/brand.js"></script>
+<script src="assets/calc.js"></script>
 <script src="assets/promo.js"></script>
 </body>
 </html>
