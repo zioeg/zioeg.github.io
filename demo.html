@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منيو تجريبي — %BRAND%</title>
+<meta name="description" content="منيو تجريبي شغال بنظام كواليس: اطلب، شوف السلة ومناطق التوصيل، وبعدها شوف الطلب على شاشة المحل.">
+<meta name="theme-color" content="#20121F">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/png/favicon.ico" sizes="any">
+<link rel="stylesheet" href="assets/brand/tokens.css">
+<link rel="stylesheet" href="assets/brand/typography.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/menu.css">
+</head>
+<body class="demo-body">
+
+<div class="demo-top">
+  <a class="back" href="index.html">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span data-brand>كواليس</span>
+  </a>
+  <span class="badge">نسخة تجريبية</span>
+</div>
+
+<div class="shop-wrap">
+  <header class="shop-cover">
+    <img id="coverImg" src="assets/food/cover.jpg" alt="" width="720" height="190">
+    <div class="shop-cover__txt">
+      <h1 id="shopName">حارة برجر</h1>
+      <p id="shopTag"></p>
+      <div class="shop-facts" id="shopFacts"></div>
+    </div>
+  </header>
+
+  <div class="shop-controls">
+    <div class="modes" id="modeBtns" role="group" aria-label="طريقة الاستلام">
+      <button type="button" data-mode="delivery" aria-pressed="true">توصيل</button>
+      <button type="button" data-mode="pickup" aria-pressed="false">استلام من المحل</button>
+    </div>
+    <nav class="cats" id="cats" aria-label="أقسام المنيو"></nav>
+  </div>
+
+  <main class="menu" id="menu"></main>
+
+  <div style="padding:0 16px 28px;max-width:720px;margin-inline:auto">
+    <p class="small" style="border-top:1px dashed var(--kw-line);padding-top:14px">
+      «حارة برجر» براند تجريبي من اختراعنا للعرض بس — مش محل حقيقي، والأسعار مش أسعار حد.
+      الصور توضيحية من Pexels. طلبك بيتحفظ في المتصفح ده لوحده.
+      <a href="shop.html" style="color:var(--kw-wine);font-weight:700">شوف شاشة المحل ←</a>
+    </p>
+  </div>
+</div>
+
+<button class="cartbar" id="cartbar" type="button" hidden>
+  <span class="cartbar__count" id="cartCount">0</span>
+  <span class="cartbar__label">السلة</span>
+  <span class="cartbar__total" id="cartTotal"></span>
+</button>
+
+<script src="assets/brand.js"></script>
+<script src="assets/demo-menu.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>
