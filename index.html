@@ -61,12 +61,6 @@ html.kw-maint-on, html.kw-maint-on body{overflow:hidden!important}
     <div class="kw-maint__foot"><span class="kw-maint__dot" aria-hidden="true"></span> كواليس — طلبات أونلاين للمطاعم والكافيهات</div>
   </div>
 </div>
-<script>(function(){document.documentElement.classList.add('kw-maint-on');
-var m=document.getElementById('kwMaint');if(!m)return;
-Array.prototype.forEach.call(document.body.children,function(el){
-  if(el===m)return;var t=el.tagName;if(t==='SCRIPT'||t==='STYLE'||t==='LINK')return;
-  try{el.inert=true;}catch(e){}
-});})();</script>
 
 
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -531,5 +525,11 @@ Array.prototype.forEach.call(document.body.children,function(el){
 <script src="assets/brand.js"></script>
 <script src="assets/calc.js"></script>
 <script src="assets/promo.js"></script>
+<script>(function(){document.documentElement.classList.add('kw-maint-on');
+var m=document.getElementById('kwMaint');if(!m)return;
+Array.prototype.forEach.call(document.body.children,function(el){
+  if(el===m)return;var t=el.tagName;if(t==='SCRIPT'||t==='STYLE'||t==='LINK')return;
+  try{el.inert=true;}catch(e){}
+});})();</script>
 </body>
 </html>
