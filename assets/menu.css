@@ -175,7 +175,7 @@
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 .field input, .field textarea, .field select {
-  width: 100%; font-family: inherit; font-size: 16px; color: var(--kw-text);
+  width: 100%; font-family: inherit; font-size: 15px; color: var(--kw-text);
   background: var(--kw-surface); border: 1.5px solid var(--kw-line);
   border-radius: 10px; padding: 11px 12px; outline: none;
 }
